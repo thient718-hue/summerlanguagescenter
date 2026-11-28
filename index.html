@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học tiếng Trung cùng Cô Hạ – Summer Languages Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16231f;--jade:#0f4c45;--jade2:#1d6b61;--paper:#f6f7f3;--card:#fff;--seal:#c4352b;--gold:#b6862f;--line:#dfe4de;--mut:#5d6b66;--ok:#1f8a5b}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;padding-bottom:84px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zh{font-family:"Noto Serif SC","Songti SC",serif}
+header{background:var(--jade);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.ava{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--seal);background:#fff;flex:none}
+.seal{width:40px;height:40px;background:var(--seal);color:#fff;display:grid;place-items:center;font-size:22px;border-radius:6px;transform:rotate(-4deg)}
+header b{display:block;line-height:1.2}header small{opacity:.75}
+header .who{margin-left:auto;font-size:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px}
+main{max-width:720px;margin:0 auto;padding:22px 18px}
+h1{font-size:26px;line-height:1.25;margin-bottom:6px}h2{font-size:19px;margin:22px 0 10px}
+p.sub{color:var(--mut)}
+.btn{background:var(--jade);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700}
+.btn:hover{background:var(--jade2)}.btn.alt{background:#fff;color:var(--jade);border:1.5px solid var(--jade)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+input[type=text]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:12px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:99px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{font-size:24px;display:block}.stat span{font-size:13px;color:var(--mut)}
+.bar{height:10px;background:#e4e9e3;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--jade);width:0;transition:width .4s}
+.chest{display:flex;gap:14px;align-items:center}.chest .ico{font-size:34px}
+.chest.open{border-color:var(--gold);background:#fbf5e6}
+.flip{perspective:1000px;height:300px;margin:14px 0;cursor:pointer}
+.in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;box-shadow:0 8px 24px -14px rgba(15,76,69,.5)}
+.face.back{transform:rotateY(180deg)}
+.face .big{font-size:84px;line-height:1.1;font-weight:900;color:var(--jade)}
+.face .stamp{position:absolute;top:14px;right:14px;background:var(--seal);color:#fff;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(3deg)}
+.py{font-size:22px;color:var(--seal);font-weight:500}.vi{font-size:20px;font-weight:700;margin:4px 0 10px}
+.ex{font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}.ex .zh{font-size:19px;color:var(--ink)}
+.hint{font-size:13px;color:var(--mut);position:absolute;bottom:12px}
+.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.ctrl button{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.ctrl .on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pos{text-align:center;color:var(--mut);font-size:14px}
+.games{display:grid;gap:12px}.gm{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center}
+.gm:hover{border-color:var(--jade)}.gm .ico{font-size:30px}.gm b{display:block}.gm span{font-size:14px;color:var(--mut)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center;min-height:64px}
+.opt:hover{border-color:var(--jade)}.opt.ok{background:#e3f4ea;border-color:var(--ok)}.opt.no{background:#fbe7e5;border-color:var(--seal)}
+.q{text-align:center;padding:12px}.q .big{font-size:76px;font-weight:900;color:var(--jade);line-height:1.1}
+.top{display:flex;justify-content:space-between;font-weight:700}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt .opt.sel{border-color:var(--gold);background:#fbf5e6}.mt .opt.done{visibility:hidden}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center}
+nav button{flex:1;max-width:180px;padding:12px 6px;font-size:14px;color:var(--mut)}nav button.act{color:var(--jade);font-weight:700;box-shadow:inset 0 3px var(--seal)}
+nav span{display:block;font-size:20px}
+.end{text-align:center;padding:24px}.end .big{font-size:56px;font-weight:700;color:var(--jade)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><img class="ava" src="avatar.jpg" alt="Cô Hạ" style="width:44px;height:44px;border-width:2px"><div><b>Summer Languages Center</b><small>Học tiếng Trung cùng Cô Hạ</small></div><div class="who" id="who" hidden></div></header>
+<main id="app"></main>
+<nav id="nav" hidden>
+<button data-t="home"><span>🏠</span>Hôm nay</button>
+<button data-t="cards"><span>📚</span>Thẻ từ</button>
+<button data-t="games"><span>🎮</span>Game</button>
+<button data-t="me"><span>👤</span>Học viên</button>
+</nav>
+<script src="words.js"></script>
+<script>
+const LEVELS={"HSK 1":window.WORDS_HSK1}; // thêm cấp mới tại đây
+const ALL=Object.entries(LEVELS).flatMap(([l,a])=>a.map((w,i)=>({id:l+i,lv:l,h:w[0],p:w[1],v:w[2],e:w[3],ep:w[4],ev:w[5]})));
+const GOAL=20,$=s=>document.querySelector(s),app=$('#app');
+let S=null,name='',tab='home',cf={lv:'HSK 1',f:'all',i:0,on:false},timer=null;
+const day=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return day(d)};
+const names=()=>{try{return JSON.parse(localStorage.getItem('hsk_names')||'[]')}catch(e){return[]}};
+const save=()=>{try{localStorage.setItem('hsk_'+name,JSON.stringify(S))}catch(e){}};
+function login(n){n=n.trim();if(!n)return;name=n;let s=null;try{s=JSON.parse(localStorage.getItem('hsk_'+n))}catch(e){}
+S=s||{known:{},day:'',count:0,streak:0,last:'',chest:false};
+try{const l=names().filter(x=>x!==n);l.unshift(n);localStorage.setItem('hsk_names',JSON.stringify(l.slice(0,8)));localStorage.setItem('hsk_last',n)}catch(e){}
+$('#who').textContent=n;$('#who').hidden=false;$('#nav').hidden=false;go('home')}
+function add(n){const t=day();if(S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t;S.day=t;S.count=0;S.chest=false}
+S.count+=n;save()}
+const todayCount=()=>S.day===day()?S.count:0;
+const streak=()=>(S.last===day()||S.last===yest())?S.streak:0;
+const knownN=()=>ALL.filter(w=>S.known[w.id]).length;
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function go(t){tab=t;clearInterval(timer);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('act',b.dataset.t===t));({home,cards,games,me})[t]();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+function loginView(){const l=names();app.innerHTML=`<h1>Chào mừng đến lớp tiếng Trung</h1><p class="sub">Nhập bảng tên để bắt đầu. Tiến độ HSK được lưu ngay trên máy này.</p>
+<div class="box" style="margin-top:18px"><label for="nm"><b>Bảng tên học viên</b></label><input id="nm" type="text" maxlength="30" placeholder="Ví dụ: Minh Anh" autocomplete="off">
+<button class="btn" id="go" style="width:100%">Vào lớp học</button>${l.length?'<p class="sub" style="margin-top:14px;font-size:14px">Chọn nhanh tên đã lưu:</p><div class="chips" id="ch"></div>':''}</div>`;
+l.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>login(n);$('#ch').append(b)});
+$('#go').onclick=()=>login($('#nm').value);$('#nm').onkeydown=e=>e.key==='Enter'&&login(e.target.value)}
+
+function home(){const c=todayCount(),p=Math.min(100,c/GOAL*100),h=new Date().getHours(),g=h<11?'Chào buổi sáng':h<18?'Chào buổi chiều':'Chào buổi tối';
+app.innerHTML=`<div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><img class="ava" src="avatar.jpg" alt="Cô Hạ"><div><h1></h1><p class="sub">Mỗi ngày một chút, nói tiếng Trung tự tin hơn.</p></div></div>
+<div class="stats"><div class="stat"><b>${knownN()}</b><span>Từ đã thuộc</span></div><div class="stat"><b>${streak()} 🔥</b><span>Ngày liên tiếp</span></div><div class="stat"><b>${Math.round(knownN()/ALL.length*100)}%</b><span>Lộ trình HSK</span></div></div>
+<div class="box"><b>Mục tiêu hôm nay: ${Math.min(c,GOAL)} / ${GOAL} lượt học</b><div class="bar"><i style="width:${p}%"></i></div><p class="sub" style="font-size:14px">Lật thẻ, đánh dấu từ đã thuộc hoặc chơi game đều được tính.</p></div>
+<div class="box chest ${c>=GOAL?'open':''}" style="margin-top:12px"><div class="ico">${c>=GOAL?'🎁':'🔒'}</div><div><b>Rương quà mỗi ngày</b><p class="sub" style="font-size:14px">${c>=GOAL?'Bạn đã hoàn thành mục tiêu! Khoe với Cô Hạ nhé.':'Còn '+(GOAL-c)+' lượt nữa để mở rương.'}</p></div></div>
+<div style="display:flex;gap:10px;margin-top:18px"><button class="btn" onclick="go('cards')">Học thẻ từ</button><button class="btn alt" onclick="go('games')">Chơi game</button></div>`;
+$('h1').textContent=g+', '+name}
+
+function cards(){const L=ALL.filter(w=>w.lv===cf.lv&&(cf.f==='all'||(cf.f==='yes')===!!S.known[w.id]));
+if(cf.i>=L.length)cf.i=0;const w=L[cf.i];
+app.innerHTML=`<div class="chips" style="margin:0 0 6px">${['all:Tất cả','no:Chưa thuộc','yes:Đã thuộc'].map(x=>{const[k,t]=x.split(':');return`<button data-f="${k}" ${cf.f===k?'style="background:var(--jade);color:#fff"':''}>${t}</button>`}).join('')}</div>
+${w?`<p class="pos">${cf.lv} · Thẻ ${cf.i+1} / ${L.length}</p><div class="flip ${cf.on?'on':''}" id="fl" tabindex="0" role="button" aria-label="Lật thẻ"><div class="in">
+<div class="face">${S.known[w.id]?'<span class="stamp">Đã thuộc</span>':''}<div class="big zh">${w.h}</div><span class="hint">Chạm để lật xem pinyin và nghĩa</span></div>
+<div class="face back"><div class="zh" style="font-size:40px;font-weight:900;color:var(--jade)">${w.h}</div><div class="py">${w.p}</div><div class="vi">${w.v}</div><div class="ex"><div class="zh">${w.e}</div>${w.ep}<br>${w.ev}</div></div></div></div>
+<div class="ctrl"><button id="pv">← Trước</button><button id="sp">🔊 Đọc từ</button><button id="se">🔊 Đọc câu</button><button id="kn" class="${S.known[w.id]?'on':''}">✓ Đã thuộc</button><button id="nx">Tiếp →</button></div>`
+:'<p class="sub" style="margin-top:30px;text-align:center">Chưa có thẻ nào trong mục này.</p>'}`;
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{cf.f=b.dataset.f;cf.i=0;cf.on=false;cards()});
+if(!w)return;const fl=$('#fl'),flip=()=>{cf.on=!cf.on;fl.classList.toggle('on');if(cf.on){add(1);speak(w.h)}};
+fl.onclick=flip;fl.onkeydown=e=>(e.key===' '||e.key==='Enter')&&(e.preventDefault(),flip());
+$('#sp').onclick=()=>speak(w.h);$('#se').onclick=()=>speak(w.e);
+$('#kn').onclick=()=>{if(S.known[w.id])delete S.known[w.id];else{S.known[w.id]=1;add(1)}save();cards()};
+$('#nx').onclick=()=>{cf.i=(cf.i+1)%L.length;cf.on=false;cards()};$('#pv').onclick=()=>{cf.i=(cf.i-1+L.length)%L.length;cf.on=false;cards()}}
+
+function games(){app.innerHTML=`<h1>Chơi mà học</h1><p class="sub">Mỗi câu đúng tính 1 lượt học.</p><h2></h2><div class="games">
+<button class="gm" data-g="listen"><span class="ico">🎧</span><div><b>Thính tai chọn chữ</b><span>Nghe phát âm, chọn đúng chữ Hán. 10 câu.</span></div></button>
+<button class="gm" data-g="race"><span class="ico">⚡</span><div><b>Đua 60 giây</b><span>Nhìn chữ Hán, chọn nghĩa tiếng Việt thật nhanh.</span></div></button>
+<button class="gm" data-g="match"><span class="ico">🧩</span><div><b>Ghép cặp</b><span>Nối chữ Hán với nghĩa, 6 cặp mỗi ván.</span></div></button></div>`;
+$('h2').remove();document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>({listen:()=>quiz('listen'),race:()=>quiz('race'),match}[b.dataset.g])())}
+
+function quiz(mode){let sc=0,n=0,t=60,lock=false;const end=()=>{clearInterval(timer);app.innerHTML=`<div class="box end"><p class="sub">Kết thúc ván</p><div class="big">${sc}</div><p>câu đúng${mode==='listen'?' / 10':''}</p><div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn" id="again">Chơi lại</button><button class="btn alt" onclick="go('games')">Chọn game khác</button></div></div>`;$('#again').onclick=()=>quiz(mode)};
+function next(){if(mode==='listen'&&n>=10)return end();n++;lock=false;const a=shuf(ALL).slice(0,4),w=a[0],o=shuf(a);
+app.innerHTML=`<div class="top"><span>Điểm: ${sc}</span><span>${mode==='race'?'⏱ <span id="tm">'+t+'</span>s':'Câu '+n+' / 10'}</span></div>
+<div class="box q">${mode==='race'?`<div class="big zh">${w.h}</div><div class="py">${w.p}</div>`:'<p class="sub">Nghe và chọn chữ đúng</p><button class="btn" id="rp">🔊 Nghe lại</button>'}</div><div class="opts" id="op"></div>`;
+o.forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML=mode==='race'?x.v:`<span class="zh" style="font-size:26px;font-weight:900">${x.h}</span><br><small>${x.p} · ${x.v}</small>`;
+b.onclick=()=>{if(lock)return;lock=true;const ok=x===w;b.classList.add(ok?'ok':'no');if(ok){sc++;add(1)}else[...$('#op').children].forEach((c,i)=>o[i]===w&&c.classList.add('ok'));if(mode==='listen')speak(w.h);setTimeout(next,ok?500:1000)};$('#op').append(b)});
+if(mode==='listen'){speak(w.h);$('#rp').onclick=()=>speak(w.h)}}
+next();if(mode==='race')timer=setInterval(()=>{t--;const e=$('#tm');if(e)e.textContent=t;if(t<=0)end()},1000)}
+
+function match(){const a=shuf(ALL).slice(0,6);let sel=null,left=6;
+app.innerHTML=`<div class="top"><span>Ghép chữ Hán với nghĩa</span><span id="lf">Còn 6 cặp</span></div><div class="mt" style="margin-top:14px"><div id="L" style="display:grid;gap:10px"></div><div id="R" style="display:grid;gap:10px"></div></div>`;
+const mk=(w,side)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=side==='L'?`<span class="zh" style="font-size:24px;font-weight:900">${w.h}</span><br><small>${w.p}</small>`:w.v;
+b.onclick=()=>{if(side==='L'){speak(w.h);document.querySelectorAll('#L .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel={w,b};return}
+if(!sel)return;if(sel.w===w){sel.b.classList.add('ok');b.classList.add('ok');const s=sel.b;sel=null;add(1);setTimeout(()=>{s.classList.add('done');b.classList.add('done')},350);left--;$('#lf').textContent=left?'Còn '+left+' cặp':'Xong!';
+if(!left)setTimeout(()=>{app.innerHTML='<div class="box end"><p class="sub">Hoàn thành</p><div class="big">🎉</div><p>Bạn đã ghép đúng cả 6 cặp.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn" id="again">Ván mới</button><button class="btn alt" onclick="go(\'games\')">Chọn game khác</button></div></div>';$('#again').onclick=match},700)}
+else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}};$('#'+side).append(b)};
+a.forEach(w=>mk(w,'L'));shuf(a).forEach(w=>mk(w,'R'))}
+
+function me(){app.innerHTML=`<h1></h1><p class="sub">Tiến độ được lưu trên trình duyệt của thiết bị này.</p><div class="box" style="margin-top:16px"><p>Đã thuộc <b>${knownN()}</b> / ${ALL.length} từ · chuỗi <b>${streak()}</b> ngày</p>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn alt" id="sw">Đổi học viên</button><button class="btn alt" id="rs" style="color:var(--seal);border-color:var(--seal)">Đặt lại tiến độ</button></div></div>`;
+$('h1').textContent=name;$('#sw').onclick=()=>{S=null;$('#who').hidden=true;$('#nav').hidden=true;loginView()};
+$('#rs').onclick=()=>{if(confirm('Xóa toàn bộ tiến độ của "'+name+'"?')){S={known:{},day:'',count:0,streak:0,last:'',chest:false};save();go('home')}}}
+
+loginView();
+</script>
+</body>
+</html>
